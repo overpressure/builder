@@ -43,6 +43,12 @@ jobs:
           uvx ruff@0.17.4 check .
       # DL3008 (pin apt packages' versions) is off on purpose: the packages are Ubuntu's as they are when the
       # image is built, and the published image, pinned by digest, is what pins a build's tools (Dockerfile).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: overpressure/overpressure
+          path: .overpressure
+      - name: The documents' links, and AGENTS.md with CLAUDE.md a link to it (overpressure's check-docs)
+        run: python3 .overpressure/scripts/check-docs.py --repo .
       - name: The Dockerfile
         run: docker run --rm -i hadolint/hadolint:v2.15.1@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d hadolint --ignore DL3008 - < image/Dockerfile
       - name: The workflows
