@@ -60,7 +60,7 @@ Every pull request, push to `main` and tag checks both variants' tools and runs 
 ([image.yml](.github/workflows/image.yml)). Each variant is built once per content of `image/` and kept as
 `ghcr.io/overpressure/builder:ci-<tree>-<arch>`; later runs pull it instead of building it again. A tag
 that is a calendar version, as overpressure's releases
-([versions across the project](https://github.com/overpressure/overpressure/blob/main/docs/releasing.md#versions-across-the-project)):
+([versions across the project](https://github.com/overpressure/overpressure/blob/main/docs/develop/releasing.md#versions-across-the-project)):
 `YYYY.M.PATCH`, this month's next free patch (after 2026.11.12 and 2026.11.16, named by their day, `2026.11.17`),
 publishes the tested variants as one multi-arch image under that tag, with a
 release that names its digest and lists each variant's packages; its notes list the commits to `image/` and
